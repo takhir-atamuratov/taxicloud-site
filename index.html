@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaxiCloud — программа для такси-парков</title>
+<meta name="description" content="TaxiCloud — автоматизация такси-парков: диспетчерская, приложения для клиентов и водителей на Android и iOS, IP-телефония, SMS, отчёты и финансы. Более 15 лет на рынке, 100+ клиентов.">
+<meta name="theme-color" content="#21201E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #FAE000;
+  --yellow-soft: #FFF6BF;
+  --ink: #21201E;
+  --ink-2: #191917;
+  --ink-3: #302F2D;
+  --gray: #898886;
+  --gray-light: #B2B1AD;
+  --bg: #F5F4F2;
+  --white: #FFFFFF;
+  --line: #E6E5E2;
+  --radius: 16px;
+  --wrap: 1160px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { font-family: Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--white); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+/* шапка */
+.top { position: sticky; top: 0; z-index: 50; background: rgba(33, 32, 30, .94); backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid rgba(255,255,255,.06); }
+.top .wrap { display: flex; align-items: center; height: 64px; gap: 28px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 800; font-size: 19px; letter-spacing: .01em; }
+.brand b { color: var(--yellow); font-weight: 800; }
+.brand svg { width: 36px; height: 36px; flex: none; }
+.nav { display: flex; gap: 22px; }
+.nav a { color: rgba(255,255,255,.75); font-size: 14px; font-weight: 600; transition: color .15s; }
+.nav a:hover { color: var(--white); }
+.top .btn { margin-left: auto; }
+
+/* кнопки */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 52px; padding: 0 26px; border-radius: 14px; font-weight: 700; font-size: 15px; transition: transform .15s, background .15s, border-color .15s; }
+.btn:active { transform: scale(.98); }
+.btn-yellow { background: var(--yellow); color: var(--ink); }
+.btn-yellow:hover { background: #FFE81F; }
+.btn-line { border: 1.5px solid rgba(255,255,255,.28); color: var(--white); }
+.btn-line:hover { border-color: rgba(255,255,255,.6); }
+.btn-small { height: 40px; padding: 0 16px; border-radius: 12px; font-size: 14px; }
+
+/* первый экран */
+.hero { background: var(--ink); color: var(--white); position: relative; overflow: hidden; }
+.hero-roads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .5; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 84px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); font-size: 13px; font-weight: 600; color: rgba(255,255,255,.85); }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 4px rgba(250,224,0,.18); }
+.hero h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; margin: 22px 0 20px; }
+.hero h1 b { color: var(--yellow); font-weight: 800; }
+.hero p.lead { font-size: 18px; color: rgba(255,255,255,.72); max-width: 560px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 44px; max-width: 600px; }
+.stat { border-left: 2px solid var(--yellow); padding-left: 14px; }
+.stat b { display: block; font-size: 28px; font-weight: 800; line-height: 1.1; }
+.stat span { font-size: 13px; color: rgba(255,255,255,.6); font-weight: 600; }
+.phones { position: relative; height: 560px; }
+.phone { position: absolute; width: 250px; border-radius: 34px; padding: 9px; background: #0E0E0D; box-shadow: 0 30px 60px rgba(0,0,0,.45), inset 0 0 0 1.5px #3A3936; }
+.phone img { border-radius: 26px; width: 100%; }
+.phone.p1 { right: 10px; top: 0; z-index: 2; }
+.phone.p2 { right: 190px; top: 56px; transform: rotate(-5deg); opacity: .9; }
+
+/* блоки */
+.block { padding: 96px 0; }
+.block.gray { background: var(--bg); }
+.block.dark { background: var(--ink); color: var(--white); }
+.kicker { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); margin-bottom: 12px; }
+.dark .kicker { color: var(--yellow); }
+h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.15; font-weight: 800; letter-spacing: -.015em; max-width: 760px; }
+.sub { font-size: 17px; color: var(--gray); max-width: 680px; margin-top: 14px; }
+.dark .sub { color: rgba(255,255,255,.65); }
+
+/* схема платформы */
+.scheme { display: grid; grid-template-columns: 1fr auto 1.2fr auto 1fr; align-items: center; gap: 14px; margin-top: 48px; }
+.node { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.node h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+.node p { font-size: 14px; color: var(--gray); }
+.node.core { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.node.core p { color: rgba(255,255,255,.65); }
+.node.core h3 { color: var(--yellow); }
+.node ul { list-style: none; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.node li { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--bg); color: var(--ink); }
+.node.core li { background: rgba(255,255,255,.08); color: var(--white); }
+.arrow { color: var(--gray-light); font-size: 26px; font-weight: 800; text-align: center; }
+
+/* сетка функций */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.gray .card { border-color: transparent; }
+.ico { width: 46px; height: 46px; border-radius: 13px; background: var(--yellow); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+.ico svg { width: 24px; height: 24px; stroke: var(--ink); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+.card ul { list-style: none; }
+.card li { position: relative; padding-left: 18px; font-size: 14px; color: #55544F; margin-top: 7px; }
+.card li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 2px; background: var(--yellow); box-shadow: 0 0 0 1px rgba(33,32,30,.15); }
+
+/* приложения */
+.apps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 48px; }
+.app { background: var(--ink-3); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; }
+.app-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.app h3 { font-size: 20px; font-weight: 800; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--yellow); color: var(--ink); }
+.tag.off { background: rgba(255,255,255,.1); color: rgba(255,255,255,.8); }
+.app p { font-size: 15px; color: rgba(255,255,255,.65); }
+.app ul { list-style: none; margin-top: 14px; }
+.app li { position: relative; padding-left: 18px; font-size: 14px; color: rgba(255,255,255,.85); margin-top: 7px; }
+.app li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 2px; background: var(--yellow); }
+
+/* телефония */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.call { background: var(--ink); color: var(--white); border-radius: 22px; padding: 26px; box-shadow: 0 24px 50px rgba(33,32,30,.18); }
+.call-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.call-row:last-child { border-bottom: 0; }
+.call-dot { width: 40px; height: 40px; border-radius: 50%; background: rgba(250,224,0,.15); display: flex; align-items: center; justify-content: center; flex: none; }
+.call-dot svg { width: 20px; height: 20px; stroke: var(--yellow); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.call-row b { display: block; font-size: 15px; }
+.call-row span { font-size: 13px; color: rgba(255,255,255,.55); }
+.call-row em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 700; color: var(--ink); background: var(--yellow); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.checks { list-style: none; margin-top: 26px; }
+.checks li { display: flex; gap: 12px; margin-top: 14px; font-size: 15px; }
+.checks li::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 7px; background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2321201E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat; margin-top: 1px; }
+
+/* о нас */
+.about { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 48px; }
+.num { background: var(--white); border-radius: var(--radius); padding: 28px 24px; }
+.num b { display: block; font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.num b i { font-style: normal; color: #C9B400; }
+.num span { display: block; margin-top: 10px; font-size: 14px; color: var(--gray); font-weight: 600; }
+
+/* шаги */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 48px; counter-reset: s; }
+.step { border-top: 2px solid var(--ink); padding-top: 20px; counter-increment: s; }
+.step::before { content: "0" counter(s); display: block; font-size: 14px; font-weight: 800; color: var(--gray); margin-bottom: 10px; }
+.step h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+.step p { font-size: 14px; color: var(--gray); }
+
+/* контакты */
+.cta { background: var(--yellow); border-radius: 26px; padding: 56px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+.cta h2 { color: var(--ink); }
+.cta p { margin-top: 14px; font-size: 17px; color: #4A4636; }
+.contacts { display: grid; gap: 12px; }
+.contact { display: flex; align-items: center; gap: 14px; background: var(--ink); color: var(--white); border-radius: 16px; padding: 16px 20px; transition: transform .15s; }
+.contact:hover { transform: translateY(-2px); }
+.contact svg { width: 22px; height: 22px; stroke: var(--yellow); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.contact span { display: block; font-size: 12px; color: rgba(255,255,255,.55); font-weight: 600; }
+.contact b { font-size: 16px; }
+
+.foot { background: var(--ink-2); color: rgba(255,255,255,.55); padding: 34px 0; font-size: 13px; }
+.foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.foot .brand { font-size: 16px; }
+.foot .brand svg { width: 28px; height: 28px; }
+
+@media (max-width: 980px) {
+  .nav { display: none; }
+  .hero .wrap { grid-template-columns: 1fr; padding-top: 48px; }
+  .phones { height: 460px; max-width: 420px; width: 100%; margin: 0 auto; }
+  .phone { width: 210px; }
+  .phone.p1 { right: 0; }
+  .phone.p2 { right: auto; left: 0; }
+  .scheme { grid-template-columns: 1fr; }
+  .arrow { transform: rotate(90deg); }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .split { grid-template-columns: 1fr; gap: 36px; }
+  .about, .steps { grid-template-columns: repeat(2, 1fr); }
+  .cta { grid-template-columns: 1fr; padding: 36px 28px; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .top .wrap { gap: 12px; }
+  .block { padding: 64px 0; }
+  .stats { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
+  .grid, .apps { grid-template-columns: 1fr; }
+  .phones { height: 400px; }
+  .phone { width: 180px; border-radius: 28px; padding: 7px; }
+  .phone img { border-radius: 22px; }
+  .about { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .num { padding: 22px 18px; }
+  .num b { font-size: 34px; }
+  .steps { grid-template-columns: 1fr; }
+  .cta { padding: 30px 20px; border-radius: 20px; }
+  .call-row em { display: none; }
+  .hero-actions .btn { flex: 1 1 100%; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 40 40">
+    <rect width="40" height="40" rx="11" fill="#FAE000"/>
+    <path d="M12.5 27.5h15.2a5.3 5.3 0 0 0 .6-10.6 7.4 7.4 0 0 0-14.1-1.9 6.3 6.3 0 0 0-1.7 12.5z" fill="#21201E"/>
+    <g fill="#FAE000"><rect x="15" y="19" width="3" height="3"/><rect x="21" y="19" width="3" height="3"/><rect x="18" y="22" width="3" height="3"/><rect x="24" y="22" width="3" height="3"/><rect x="12.5" y="22" width="2.5" height="3"/></g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg><use href="#logo"/></svg><span>Taxi<b>Cloud</b></span></a>
+    <nav class="nav">
+      <a href="#platform">Платформа</a>
+      <a href="#features">Возможности</a>
+      <a href="#apps">Приложения</a>
+      <a href="#telephony">IP-телефония</a>
+      <a href="#about">О нас</a>
+    </nav>
+    <a class="btn btn-yellow btn-small" href="#contact">Связаться</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <svg class="hero-roads" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#3A3936" stroke-width="2">
+        <path d="M-50 520 C 250 470, 420 620, 700 520 S 1100 380, 1300 430"/>
+        <path d="M-50 180 C 200 240, 380 90, 640 160 S 1000 300, 1300 200"/>
+        <path d="M820 -40 C 760 200, 900 380, 820 760"/>
+        <path d="M300 -40 C 360 220, 220 420, 330 760"/>
+      </g>
+      <g fill="none" stroke="#FAE000" stroke-width="2" stroke-dasharray="2 14" stroke-linecap="round" opacity=".55">
+        <path d="M-50 520 C 250 470, 420 620, 700 520 S 1100 380, 1300 430"/>
+        <path d="M820 -40 C 760 200, 900 380, 820 760"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <div>
+        <span class="chip"><i></i>Автоматизация такси-парков · более 15 лет</span>
+        <h1>Вся работа такси-парка — <b>в одной программе</b></h1>
+        <p class="lead">Диспетчерская, приложения для клиентов и водителей на Android и iOS, IP-телефония, SMS, тарифы, бонусы, финансы и отчёты. Мы запускаем такси под вашим брендом и сопровождаем каждый день.</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="#contact">Обсудить подключение</a>
+          <a class="btn btn-line" href="#features">Все возможности</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>15+</b><span>лет на рынке</span></div>
+          <div class="stat"><b>100+</b><span>клиентов</span></div>
+          <div class="stat"><b>24/7</b><span>работа серверов</span></div>
+          <div class="stat"><b>4</b><span>языка в приложениях</span></div>
+        </div>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone p2"><img src="img/dark_ru.webp" alt="" width="600" height="1215"></div>
+        <div class="phone p1"><img src="img/main_ru.webp" alt="" width="600" height="1215"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block gray" id="platform">
+    <div class="wrap">
+      <span class="kicker">Платформа</span>
+      <h2>Клиент, диспетчер и водитель работают в одной системе</h2>
+      <p class="sub">Заявка приходит из приложения, по телефону или через Telegram — сервер сам находит ближайшую машину, а клиент видит её на карте.</p>
+      <div class="scheme">
+        <div class="node">
+          <h3>Клиент</h3>
+          <p>Заказывает такси удобным способом</p>
+          <ul><li>Android</li><li>iOS</li><li>Звонок</li><li>Telegram</li></ul>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node core">
+          <h3>TaxiCloud</h3>
+          <p>Сервер и веб-диспетчерская: заявки, тарифы, раздача заказов, финансы и отчёты</p>
+          <ul><li>Автораздача</li><li>Карта</li><li>IP-телефония</li><li>SMS</li></ul>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <h3>Водитель</h3>
+          <p>Получает заказ, едет, считает стоимость по таксометру</p>
+          <ul><li>Android</li><li>Таксометр</li><li>Рация</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <span class="kicker">Возможности</span>
+      <h2>Всё, что нужно такси-парку каждый день</h2>
+      <p class="sub">Функции включаются в настройках — каждая компания использует то, что ей нужно.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+          <h3>Диспетчерская</h3>
+          <ul>
+            <li>Приём заявок: звонок, приложение, Telegram</li>
+            <li>Карта водителей в реальном времени</li>
+            <li>Автоматическая раздача заказов по радиусу</li>
+            <li>Стоянки, радар и очередь водителей</li>
+            <li>Требования к заявке и особые места</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <h3>Тарифы</h3>
+          <ul>
+            <li>Классы: эконом, комфорт и другие</li>
+            <li>Отдельные тарифы на день и ночь</li>
+            <li>Повышенный спрос</li>
+            <li>Ожидание, простой, загородные поездки</li>
+            <li>Отдельный тариф для водителей</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11l2 2 3.5-4"/></svg></div>
+          <h3>Водители</h3>
+          <ul>
+            <li>Баланс, пополнение и выплаты</li>
+            <li>Рейтинг водителей и отчёт по отказам</li>
+            <li>Проверка самозанятых и комиссионеров</li>
+            <li>Проверка ПИНФЛ</li>
+            <li>Фильтр сторонних приложений на телефоне</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div>
+          <h3>Бонусы и маркетинг</h3>
+          <ul>
+            <li>Бонусы клиентам за поездки</li>
+            <li>Бонус-коды на заявку</li>
+            <li>Объявления в приложении</li>
+            <li>Промо-заставка при запуске приложения</li>
+            <li>Рейтинг поездок от клиентов</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3>Финансы и отчёты</h3>
+          <ul>
+            <li>Отчёты по заявкам, водителям и клиентам</li>
+            <li>Финансовая сводка компании</li>
+            <li>Выплаты и история платежей водителей</li>
+            <li>Отчёт по работе операторов</li>
+            <li>Фискальные чеки (ОФД) и возвраты</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>Доступ и безопасность</h3>
+          <ul>
+            <li>Пользователи и права доступа к каждой странице</li>
+            <li>Журнал входов</li>
+            <li>Блокировка подозрительных IP-адресов</li>
+            <li>Границы города и радиус обслуживания</li>
+            <li>Кнопка экстренных служб для водителя</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block dark" id="apps">
+    <div class="wrap">
+      <span class="kicker">Приложения</span>
+      <h2>Свои приложения с вашим логотипом и цветами</h2>
+      <p class="sub">Публикуем приложения в Google Play и App Store от имени вашей компании. Узбекский, каракалпакский, русский и английский языки, светлая и тёмная тема.</p>
+      <div class="apps">
+        <div class="app">
+          <div class="app-head"><h3>Клиентское приложение</h3><div class="tags"><span class="tag">Android</span><span class="tag">iOS</span></div></div>
+          <p>Клиент заказывает такси за несколько секунд и видит машину на карте.</p>
+          <ul>
+            <li>Заказ с выбором адреса на карте и класса</li>
+            <li>Стоимость поездки заранее</li>
+            <li>Машина и водитель на карте в реальном времени</li>
+            <li>Бонусы, история поездок, оценка водителя</li>
+            <li>Несколько аккаунтов на одном телефоне</li>
+          </ul>
+        </div>
+        <div class="app">
+          <div class="app-head"><h3>Приложение водителя</h3><div class="tags"><span class="tag">Android</span></div></div>
+          <p>Водитель получает заказы, работает по таксометру и видит свой баланс.</p>
+          <ul>
+            <li>Заказы рядом и автоматическая раздача</li>
+            <li>Встроенный таксометр по тарифу компании</li>
+            <li>Стоянки и очередь</li>
+            <li>Баланс, бонусы и история заказов</li>
+            <li>Экстренный вызов в один шаг</li>
+          </ul>
+        </div>
+        <div class="app">
+          <div class="app-head"><h3>Рация</h3><div class="tags"><span class="tag">Android</span></div></div>
+          <p>Голосовая связь между диспетчерской и водителями — как рация, только через интернет.</p>
+        </div>
+        <div class="app">
+          <div class="app-head"><h3>SMS и телефония</h3><div class="tags"><span class="tag">Android</span><span class="tag off">IP-АТС</span></div></div>
+          <p>Отправка SMS клиентам и приём звонков в диспетчерскую — на ваших номерах.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="telephony">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">IP-телефония</span>
+        <h2>Звонок клиента сразу превращается в заявку</h2>
+        <p class="sub">Подключаем ваши городские и мобильные номера. Оператор видит, кто звонит, и оформляет заказ без лишних вопросов.</p>
+        <ul class="checks">
+          <li>Номер клиента определяется автоматически</li>
+          <li>Сразу видна история и прошлые адреса клиента</li>
+          <li>SMS клиенту: машина назначена, машина на месте</li>
+          <li>Отчёт по работе каждого оператора</li>
+          <li>Короткий номер компании, например 1066</li>
+        </ul>
+      </div>
+      <div class="call" aria-hidden="true">
+        <div class="call-row">
+          <div class="call-dot"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+          <div><b>+998 90 *** ** 12</b><span>Входящий звонок · постоянный клиент</span></div>
+          <em>Звонок</em>
+        </div>
+        <div class="call-row">
+          <div class="call-dot"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <div><b>Автовокзал</b><span>Последний адрес клиента</span></div>
+        </div>
+        <div class="call-row">
+          <div class="call-dot"><svg viewBox="0 0 24 24"><path d="M3 13l2-5a2 2 0 0 1 2-1.3h10A2 2 0 0 1 19 8l2 5v5h-3M6 18H3v-5h18"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/></svg></div>
+          <div><b>Машина назначена · 3 мин</b><span>Ближайший свободный водитель</span></div>
+          <em>Авто</em>
+        </div>
+        <div class="call-row">
+          <div class="call-dot"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div><b>SMS отправлено клиенту</b><span>Номер машины и время подачи</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block gray" id="about">
+    <div class="wrap">
+      <span class="kicker">О нас</span>
+      <h2>Более 15 лет в IT и в такси-бизнесе</h2>
+      <p class="sub">Мы сами разрабатываем, сами запускаем и сами поддерживаем свою программу. Знаем работу такси-парка изнутри: от диспетчерской до водителя на линии.</p>
+      <div class="about">
+        <div class="num"><b>15<i>+</i></b><span>лет на рынке</span></div>
+        <div class="num"><b>100<i>+</i></b><span>клиентов — такси-парков</span></div>
+        <div class="num"><b>3</b><span>платформы: веб, Android, iOS</span></div>
+        <div class="num"><b>4</b><span>языка: uz, qq, ru, en</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="start">
+    <div class="wrap">
+      <span class="kicker">Подключение</span>
+      <h2>Как мы запускаем ваше такси</h2>
+      <div class="steps">
+        <div class="step"><h3>Знакомство</h3><p>Обсуждаем ваш город, автопарк и как вы работаете сейчас.</p></div>
+        <div class="step"><h3>Настройка</h3><p>Готовим сервер, тарифы, карту города, номера телефонов и SMS.</p></div>
+        <div class="step"><h3>Приложения</h3><p>Выпускаем приложения с вашим логотипом в Google Play и App Store.</p></div>
+        <div class="step"><h3>Запуск и поддержка</h3><p>Обучаем операторов и водителей, дальше всегда на связи.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact" style="padding-top: 0">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Хотите автоматизировать свой такси-парк?</h2>
+          <p>Расскажите о своей компании — покажем программу и подберём решение.</p>
+        </div>
+        <div class="contacts">
+          <a class="contact" href="tel:+998977920787">
+            <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+            <div><span>Телефон</span><b>+998 97 792 07 87</b></div>
+          </a>
+          <a class="contact" href="https://t.me/taxicloud" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg>
+            <div><span>Telegram</span><b>@taxicloud</b></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg><use href="#logo"/></svg><span>Taxi<b>Cloud</b></span></a>
+    <span>© <span id="year">2026</span> TaxiCloud · Автоматизация такси-парков · Узбекистан</span>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
